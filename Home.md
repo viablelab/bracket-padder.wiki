@@ -63,7 +63,7 @@ atom.workspace.observeTextEditors (editor) ->
     '[': ']'
     '{': '}'
 
-  addPaddingToBrackets = (text) ->
+  autoPadCharacters = (text) ->
     closingCharacter = paddableCharacters[text]
     return true unless closingCharacter
 
@@ -72,5 +72,5 @@ atom.workspace.observeTextEditors (editor) ->
 
     false
 
-  adviseBefore(editor, 'insertText', addPaddingToBrackets)
+  adviseBefore(editor, 'insertText', autoPadCharacters)
 ```
